@@ -1,422 +1,357 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Irina Deineka-Manyk — Via Travel</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-dark: #0f1a2e;
-            --secondary-dark: #1a2744;
-            --accent-gold: #c9a96e;
-            --accent-gold-light: #ddb97a;
-            --text-light: #f5f0e8;
-            --text-muted: #a8b4c4;
-            --glass-bg: rgba(26, 39, 68, 0.6);
-            --glass-border: rgba(201, 169, 110, 0.2);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #0f1a2e 0%, #1a2744 50%, #0d1525 100%);
-            color: var(--text-light); min-height: 100vh; overflow-x: hidden;
-        }
-        .bg-animation {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 0; pointer-events: none; overflow: hidden;
-        }
-        .bg-animation::before {
-            content: ''; position: absolute; top: -50%; left: -50%;
-            width: 200%; height: 200%;
-            background: radial-gradient(circle at 20% 80%, rgba(201,169,110,0.08) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, rgba(201,169,110,0.05) 0%, transparent 50%);
-            animation: bgFloat 20s ease-in-out infinite;
-        }
-        @keyframes bgFloat {
-            0%,100% { transform: translate(0,0) rotate(0deg); }
-            33% { transform: translate(2%,2%) rotate(1deg); }
-            66% { transform: translate(-1%,1%) rotate(-1deg); }
-        }
-        .lang-switcher {
-            position: fixed; top: 24px; right: 24px; z-index: 1000;
-            display: flex; gap: 6px; background: var(--glass-bg);
-            backdrop-filter: blur(20px); border: 1px solid var(--glass-border);
-            border-radius: 50px; padding: 6px;
-        }
-        .lang-btn {
-            background: transparent; border: none; color: var(--text-muted);
-            font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500;
-            padding: 8px 14px; border-radius: 50px; cursor: pointer;
-            transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;
-        }
-        .lang-btn:hover { color: var(--text-light); }
-        .lang-btn.active {
-            background: var(--accent-gold); color: var(--primary-dark); font-weight: 600;
-        }
-        .container {
-            position: relative; z-index: 1; max-width: 1200px;
-            margin: 0 auto; padding: 80px 24px 40px;
-        }
-        .hero {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
-            align-items: center; min-height: calc(100vh - 120px);
-        }
-        .photo-wrapper { position: relative; display: flex; justify-content: center; }
-        .photo-frame {
-            position: relative; width: 380px; height: 480px;
-            border-radius: 200px 200px 20px 20px; overflow: hidden;
-            border: 2px solid var(--accent-gold);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 40px rgba(201,169,110,0.15);
-        }
-        .photo-frame img {
-            width: 100%; height: 100%; object-fit: cover; object-position: center top;
-            transition: transform 0.5s ease;
-        }
-        .photo-frame:hover img { transform: scale(1.03); }
-        .photo-decoration {
-            position: absolute; width: 380px; height: 480px;
-            border: 1px solid var(--accent-gold);
-            border-radius: 200px 200px 20px 20px;
-            top: 20px; left: 20px; z-index: -1; opacity: 0.4;
-        }
-        .info-section { display: flex; flex-direction: column; gap: 28px; }
-        .company-badge {
-            display: inline-flex; align-items: center; gap: 10px;
-            background: var(--glass-bg); backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border); padding: 10px 20px;
-            border-radius: 50px; font-size: 14px; color: var(--accent-gold);
-            font-weight: 500; letter-spacing: 1px; width: fit-content;
-        }
-        .company-badge .dot {
-            width: 8px; height: 8px; background: var(--accent-gold);
-            border-radius: 50%; animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0%,100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.6; transform: scale(0.8); }
-        }
-        h1 {
-            font-family: 'Playfair Display', serif; font-size: 52px;
-            font-weight: 600; line-height: 1.1; color: var(--text-light);
-        }
-        h1 .surname { color: var(--accent-gold); font-weight: 700; }
-        .specialization {
-            font-size: 18px; color: var(--text-muted); line-height: 1.7; max-width: 480px;
-        }
-        .specialization strong { color: var(--accent-gold-light); font-weight: 500; }
-        .destinations { display: flex; gap: 16px; flex-wrap: wrap; }
-        .dest-tag {
-            display: flex; align-items: center; gap: 8px;
-            background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.3);
-            padding: 10px 18px; border-radius: 50px; font-size: 14px;
-            color: var(--accent-gold-light); transition: all 0.3s ease;
-        }
-        .dest-tag:hover { background: rgba(201,169,110,0.2); transform: translateY(-2px); }
-        .dest-tag .flag { font-size: 18px; }
-        .contact-block { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
-        .contact-item {
-            display: flex; align-items: center; gap: 14px;
-            font-size: 15px; color: var(--text-muted); transition: color 0.3s ease;
-        }
-        .contact-item:hover { color: var(--text-light); }
-        .contact-item svg { width: 20px; height: 20px; color: var(--accent-gold); flex-shrink: 0; }
-        .contact-item a { color: inherit; text-decoration: none; transition: color 0.3s ease; }
-        .contact-item a:hover { color: var(--accent-gold); }
-        .cta-button {
-            display: inline-flex; align-items: center; gap: 12px;
-            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
-            color: var(--primary-dark); font-family: 'Inter', sans-serif;
-            font-size: 16px; font-weight: 600; padding: 16px 32px;
-            border-radius: 50px; border: none; cursor: pointer;
-            transition: all 0.3s ease; margin-top: 8px; width: fit-content;
-            text-decoration: none; box-shadow: 0 10px 30px rgba(201,169,110,0.3);
-        }
-        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(201,169,110,0.4); }
-        .form-section {
-            margin-top: 80px; padding: 60px; background: var(--glass-bg);
-            backdrop-filter: blur(20px); border: 1px solid var(--glass-border);
-            border-radius: 24px; max-width: 700px; margin-left: auto; margin-right: auto;
-        }
-        .form-title {
-            font-family: 'Playfair Display', serif; font-size: 32px;
-            text-align: center; margin-bottom: 12px; color: var(--text-light);
-        }
-        .form-subtitle { text-align: center; color: var(--text-muted); font-size: 15px; margin-bottom: 40px; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .form-group { display: flex; flex-direction: column; gap: 8px; }
-        .form-group.full-width { grid-column: 1 / -1; }
-        .form-group label {
-            font-size: 13px; color: var(--text-muted);
-            text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500;
-        }
-        .form-group input, .form-group textarea, .form-group select {
-            background: rgba(15,26,46,0.6); border: 1px solid var(--glass-border);
-            border-radius: 12px; padding: 14px 18px; color: var(--text-light);
-            font-family: 'Inter', sans-serif; font-size: 15px; outline: none;
-            transition: all 0.3s ease;
-        }
-        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-            border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(201,169,110,0.1);
-        }
-        .form-group input::placeholder, .form-group textarea::placeholder {
-            color: rgba(168,180,196,0.5);
-        }
-        .form-group textarea { min-height: 120px; resize: vertical; }
-        .submit-btn {
-            grid-column: 1 / -1;
-            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
-            color: var(--primary-dark); font-family: 'Inter', sans-serif;
-            font-size: 16px; font-weight: 600; padding: 16px;
-            border-radius: 12px; border: none; cursor: pointer;
-            transition: all 0.3s ease; margin-top: 10px;
-            box-shadow: 0 10px 30px rgba(201,169,110,0.25);
-        }
-        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(201,169,110,0.35); }
-        footer {
-            text-align: center; padding: 60px 24px 40px;
-            color: var(--text-muted); font-size: 13px; position: relative; z-index: 1;
-        }
-        footer .brand { color: var(--accent-gold); font-weight: 600; letter-spacing: 2px; }
-        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Профіль по догляду за шкірою</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink-50:#fff5f8; --pink-100:#fde4ec; --pink-200:#f9c9d9; --pink-300:#f3a6c0;
+  --pink-500:#e0668f; --pink-600:#cf4a7a; --pink-700:#b13568; --ink:#4a2a38; --muted:#9a6f80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:'Montserrat',sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,#fff0f5 0%,#fde4ec 45%,#fbd3e2 100%);
+  min-height:100vh;
+}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petal{position:absolute;top:-30px;width:14px;height:14px;background:radial-gradient(circle at 30% 30%,#fff,var(--pink-300));
+  border-radius:80% 0 80% 0;opacity:.6;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg) translateX(60px)}}
 
-        @media (max-width: 900px) {
-            .hero { grid-template-columns: 1fr; text-align: center; gap: 40px; }
-            .photo-wrapper { order: -1; }
-            .photo-frame { width: 280px; height: 360px; }
-            .photo-decoration { width: 280px; height: 360px; }
-            h1 { font-size: 38px; }
-            .company-badge, .specialization, .cta-button { margin: 0 auto; }
-            .destinations { justify-content: center; }
-            .contact-block { align-items: center; }
-            .form-section { padding: 40px 24px; }
-            .form-grid { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 480px) {
-            .lang-switcher { top: 12px; right: 12px; padding: 4px; }
-            .lang-btn { padding: 6px 10px; font-size: 11px; }
-            h1 { font-size: 32px; }
-            .photo-frame { width: 240px; height: 300px; }
-            .photo-decoration { width: 240px; height: 300px; }
-        }
-    </style>
+.progress{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,var(--pink-300),var(--pink-600));z-index:50;transition:width .3s}
+
+header.hero{position:relative;z-index:1;text-align:center;padding:56px 20px 36px}
+.brand{display:inline-block;font-family:'Playfair Display',serif;letter-spacing:.35em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(90deg,var(--pink-500),var(--pink-600));padding:10px 28px;border-radius:40px;font-size:15px;
+  box-shadow:0 8px 24px rgba(207,74,122,.3)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(30px,6vw,52px);margin:22px 0 10px;color:var(--pink-700)}
+.hero p{max-width:560px;margin:0 auto;color:var(--muted);font-weight:300;line-height:1.6}
+.hero .sparkle{font-size:28px;color:var(--pink-500);animation:pulse 2.5s ease-in-out infinite;display:inline-block}
+@keyframes pulse{50%{transform:scale(1.25) rotate(12deg)}}
+
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 60px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+.card{background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:22px;padding:22px 22px 18px;
+  box-shadow:0 10px 30px rgba(207,74,122,.13);border:1px solid #fff;transition:transform .25s,box-shadow .25s;
+  opacity:0;transform:translateY(24px)}
+.card.show{opacity:1;transform:none}
+.card:hover{box-shadow:0 14px 36px rgba(207,74,122,.22)}
+.card.wide{grid-column:1/-1}
+.card h2{margin:-22px -22px 16px;padding:14px 22px;font-size:14.5px;font-weight:600;line-height:1.4;color:var(--pink-700);
+  background:linear-gradient(90deg,var(--pink-100),var(--pink-200));border-radius:22px 22px 0 0}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;
+  background:var(--pink-600);color:#fff;font-size:12px}
+
+label.f{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 4px;font-weight:500}
+input[type=text],input[type=email],input[type=tel],input[type=date],textarea{
+  width:100%;padding:11px 14px;border:1.5px solid var(--pink-200);border-radius:12px;background:#fff;
+  font:inherit;font-size:14px;color:var(--ink);transition:.2s}
+input:focus,textarea:focus{outline:none;border-color:var(--pink-500);box-shadow:0 0 0 4px rgba(224,102,143,.15)}
+textarea{resize:vertical;min-height:80px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.row,.row3{grid-template-columns:1fr}}
+
+.opts{display:flex;flex-direction:column;gap:9px}
+.opts.inline{flex-direction:row;flex-wrap:wrap;gap:10px}
+.opt{position:relative;display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13.5px;line-height:1.45;
+  padding:9px 12px;border-radius:12px;border:1.5px solid transparent;transition:.2s}
+.opt:hover{background:var(--pink-50)}
+.opt input{position:absolute;opacity:0}
+.opt .box{flex:none;width:20px;height:20px;margin-top:1px;border:2px solid var(--pink-300);border-radius:6px;background:#fff;
+  display:grid;place-items:center;transition:.2s}
+.opt input[type=radio]+.box{border-radius:50%}
+.opt .box::after{content:'';width:10px;height:10px;border-radius:3px;background:var(--pink-600);transform:scale(0);transition:.2s}
+.opt input[type=radio]+.box::after{border-radius:50%}
+.opt input:checked+.box{border-color:var(--pink-600)}
+.opt input:checked+.box::after{transform:scale(1)}
+.opt:has(input:checked){background:var(--pink-100);border-color:var(--pink-200)}
+.opt input:focus-visible+.box{box-shadow:0 0 0 4px rgba(224,102,143,.25)}
+.sub{font-size:12px;color:var(--muted);font-weight:300;display:block}
+.group-title{font-size:12.5px;color:var(--pink-700);font-weight:600;margin:16px 0 6px}
+
+.friends{display:grid;gap:10px}
+.friend{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+
+.submit-wrap{grid-column:1/-1;text-align:center;padding:20px 0 0}
+button.send{font:inherit;font-weight:600;font-size:16px;letter-spacing:.08em;color:#fff;border:0;cursor:pointer;
+  padding:16px 52px;border-radius:50px;background:linear-gradient(90deg,var(--pink-500),var(--pink-600));
+  box-shadow:0 10px 28px rgba(207,74,122,.4);transition:.25s;position:relative;overflow:hidden}
+button.send:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(207,74,122,.5)}
+button.send:disabled{opacity:.6;cursor:wait;transform:none}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+.err{color:#c0204f;font-size:13px;margin-top:10px;min-height:18px}
+.hp{position:absolute;left:-9999px}
+
+.modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(74,42,56,.45);z-index:100;padding:20px}
+.modal.open{display:grid}
+.modal .box{background:#fff;border-radius:26px;padding:40px 32px;max-width:430px;text-align:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.modal .heart{font-size:54px;animation:pulse 1.6s infinite;display:inline-block}
+.modal h3{font-family:'Playfair Display',serif;color:var(--pink-700);font-size:26px;margin:10px 0}
+.modal button{margin-top:18px;font:inherit;border:0;background:var(--pink-600);color:#fff;padding:12px 30px;border-radius:30px;cursor:pointer}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:12px;padding:0 0 30px}
+</style>
 </head>
 <body>
-    <div class="bg-animation"></div>
-    <div class="lang-switcher">
-        <button class="lang-btn active" data-lang="ru">RU</button>
-        <button class="lang-btn" data-lang="uk">UK</button>
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="fr">FR</button>
-        <button class="lang-btn" data-lang="kz">KZ</button>
+<div class="progress" id="progress"></div>
+<div id="petals"></div>
+
+<header class="hero">
+  <span class="brand" id="brandName">Beauty Studio</span>
+  <h1><span class="sparkle">✦</span> Профіль по догляду за шкірою <span class="sparkle">✦</span></h1>
+  <p>Розкажіть трохи про себе та свої бажання — і ми підберемо для вас ідеальний догляд та образ. Заповнення займе кілька хвилин 💖</p>
+</header>
+
+<main>
+<form id="form" novalidate>
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+
+  <!-- Контакти -->
+  <section class="card wide">
+    <h2>Контактна інформація</h2>
+    <div class="row">
+      <div><label class="f">П.І.Б. *</label><input type="text" name="ПІБ" required></div>
+      <div><label class="f">Дата</label><input type="date" name="Дата" id="today"></div>
     </div>
-    <div class="container">
-        <div class="hero">
-            <div class="info-section fade-in">
-                <div class="company-badge">
-                    <span class="dot"></span>
-                    <span data-i18n="company">Via Travel® — Европейский туроператор</span>
-                </div>
-                <h1>
-                    <span data-i18n="name_first">Ирина</span><br>
-                    <span class="surname" data-i18n="name_last">ДЕЙНЕКА-МАНИК</span>
-                </h1>
-                <p class="specialization" data-i18n="specialization">
-                    Специалист по направлениям <strong>Франция</strong>, <strong>Швейцария</strong> и <strong>Италия</strong>. Создаю индивидуальные путешествия по самым очаровательным уголкам Европы.
-                </p>
-                <div class="destinations">
-                    <div class="dest-tag"><span class="flag">🇫🇷</span> <span data-i18n="france">Франция</span></div>
-                    <div class="dest-tag"><span class="flag">🇨🇭</span> <span data-i18n="switzerland">Швейцария</span></div>
-                    <div class="dest-tag"><span class="flag">🇮🇹</span> <span data-i18n="italy">Италия</span></div>
-                </div>
-                <div class="contact-block">
-                    <div class="contact-item">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                        <a href="tel:+41227482838">+41 22 748 28 38</a> <span data-i18n="phone_label">| Телефон</span>
-                    </div>
-                    <div class="contact-item">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                        <a href="tel:+41227482857">+41 22 748 28 57</a> <span data-i18n="direct_label">| Прямой</span>
-                    </div>
-                    <div class="contact-item">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                        <a href="mailto:irina.deineka@via.travel">irina.deineka@via.travel</a> <span data-i18n="email_label">| E-mail</span>
-                    </div>
-                    <div class="contact-item">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-                        <a href="https://www.via.travel" target="_blank">www.via.travel</a> <span data-i18n="web_label">| Сайт</span>
-                    </div>
-                </div>
-                <a href="#contact-form" class="cta-button" data-i18n="cta_button">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-                    Отправить запрос
-                </a>
-            </div>
-            <div class="photo-wrapper fade-in">
-                <div class="photo-decoration"></div>
-                <div class="photo-frame">
-                    <img src="photo_2026-08-09_10-44-36.jpg" alt="Irina Deineka-Manyk">
-                </div>
-            </div>
-        </div>
-        <div class="form-section fade-in" id="contact-form">
-            <h2 class="form-title" data-i18n="form_title">Отправить запрос</h2>
-            <p class="form-subtitle" data-i18n="form_subtitle">Заполните форму ниже, и я свяжусь с вами в ближайшее время, чтобы обсудить ваше идеальное путешествие.</p>
-            <form action="mailto:irina.deineka@via.travel" method="post" enctype="text/plain" onsubmit="return handleSubmit(event)">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label data-i18n="label_name">Ваше имя</label>
-                        <input type="text" name="name" placeholder="John Smith" required>
-                    </div>
-                    <div class="form-group">
-                        <label data-i18n="label_email">Ваш Email</label>
-                        <input type="email" name="email" placeholder="john@example.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label data-i18n="label_phone">Телефон</label>
-                        <input type="tel" name="phone" placeholder="+41 79 000 00 00">
-                    </div>
-                    <div class="form-group">
-                        <label data-i18n="label_destination">Направление</label>
-                        <select name="destination">
-                            <option value="" data-i18n="select_destination">Выберите направление</option>
-                            <option value="France">🇫🇷 France</option>
-                            <option value="Switzerland">🇨🇭 Switzerland</option>
-                            <option value="Italy">🇮🇹 Italy</option>
-                            <option value="Other" data-i18n="option_other">Другое / Несколько</option>
-                        </select>
-                    </div>
-                    <div class="form-group full-width">
-                        <label data-i18n="label_message">Ваш запрос</label>
-                        <textarea name="message" placeholder="Расскажите о вашей мечте..." required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn" data-i18n="submit_btn">Отправить запрос →</button>
-                </div>
-            </form>
-        </div>
+    <div class="row">
+      <div><label class="f">Дата народження</label><input type="date" name="Дата народження"></div>
+      <div><label class="f">Рід занять</label><input type="text" name="Рід занять"></div>
     </div>
-    <footer>
-        <p><span class="brand">VIA TRAVEL®</span> &nbsp;|&nbsp; <span data-i18n="footer_text">Европейский туроператор</span></p>
-        <p style="margin-top:8px; opacity:0.6;">Geneva, Switzerland</p>
-    </footer>
-        <script>
-        const translations = {
-            ru: {
-                company: "Via Travel® — Европейский туроператор",
-                name_first: "Ирина", name_last: "ДЕЙНЕКА-МАНИК",
-                specialization: "Специалист по направлениям <strong>Франция</strong>, <strong>Швейцария</strong> и <strong>Италия</strong>. Создаю индивидуальные путешествия по самым очаровательным уголкам Европы.",
-                france: "Франция", switzerland: "Швейцария", italy: "Италия",
-                phone_label: "| Телефон", direct_label: "| Прямой", email_label: "| E-mail", web_label: "| Сайт",
-                cta_button: "Отправить запрос", form_title: "Отправить запрос",
-                form_subtitle: "Заполните форму ниже, и я свяжусь с вами в ближайшее время, чтобы обсудить ваше идеальное путешествие.",
-                label_name: "Ваше имя", label_email: "Ваш Email", label_phone: "Телефон",
-                label_destination: "Направление", select_destination: "Выберите направление",
-                option_other: "Другое / Несколько", label_message: "Ваш запрос",
-                submit_btn: "Отправить запрос →", footer_text: "Европейский туроператор"
-            },
-            uk: {
-                company: "Via Travel® — Європейський туроператор",
-                name_first: "Ірина", name_last: "ДЕЙНЕКА-МАНИК",
-                specialization: "Спеціаліст з напрямків <strong>Франція</strong>, <strong>Швейцарія</strong> та <strong>Італія</strong>. Створюю індивідуальні подорожі найчарівнішими куточками Європи.",
-                france: "Франція", switzerland: "Швейцарія", italy: "Італія",
-                phone_label: "| Телефон", direct_label: "| Прямий", email_label: "| E-mail", web_label: "| Сайт",
-                cta_button: "Надіслати запит", form_title: "Надіслати запит",
-                form_subtitle: "Заповніть форму нижче, і я зв'яжуся з вами найближчим часом, щоб обговорити вашу ідеальну подорож.",
-                label_name: "Ваше ім'я", label_email: "Ваш Email", label_phone: "Телефон",
-                label_destination: "Напрямок", select_destination: "Оберіть напрямок",
-                option_other: "Інше / Кілька", label_message: "Ваш запит",
-                submit_btn: "Надіслати запит →", footer_text: "Європейський туроператор"
-            },
-            en: {
-                company: "Via Travel® — European Tour Operator",
-                name_first: "Irina", name_last: "DEINEKA-MANYK",
-                specialization: "Travel specialist for <strong>France</strong>, <strong>Switzerland</strong> and <strong>Italy</strong>. Crafting bespoke journeys across Europe's most enchanting destinations.",
-                france: "France", switzerland: "Switzerland", italy: "Italy",
-                phone_label: "| Phone", direct_label: "| Direct", email_label: "| E-mail", web_label: "| Web",
-                cta_button: "Send a request", form_title: "Send a Request",
-                form_subtitle: "Fill out the form below and I will contact you shortly to discuss your perfect trip.",
-                label_name: "Your Name", label_email: "Your Email", label_phone: "Phone",
-                label_destination: "Destination", select_destination: "Select destination",
-                option_other: "Other / Multiple", label_message: "Your Request",
-                submit_btn: "Send Request →", footer_text: "European Tour Operator"
-            },
-            fr: {
-                company: "Via Travel® — Tour Opérateur Européen",
-                name_first: "Irina", name_last: "DEINEKA-MANYK",
-                specialization: "Spécialiste des destinations <strong>France</strong>, <strong>Suisse</strong> et <strong>Italie</strong>. Conception de voyages sur mesure dans les destinations les plus enchanteresses d'Europe.",
-                france: "France", switzerland: "Suisse", italy: "Italie",
-                phone_label: "| Téléphone", direct_label: "| Direct", email_label: "| E-mail", web_label: "| Web",
-                cta_button: "Envoyer une demande", form_title: "Envoyer une Demande",
-                form_subtitle: "Remplissez le formulaire ci-dessous et je vous contacterai sous peu pour discuter de votre voyage parfait.",
-                label_name: "Votre Nom", label_email: "Votre Email", label_phone: "Téléphone",
-                label_destination: "Destination", select_destination: "Choisir la destination",
-                option_other: "Autre / Multiple", label_message: "Votre Demande",
-                submit_btn: "Envoyer la Demande →", footer_text: "Tour Opérateur Européen"
-            },
-            kz: {
-                company: "Via Travel® — Еуропалық туроператор",
-                name_first: "Ирина", name_last: "ДЕЙНЕКА-МАНИК",
-                specialization: "<strong>Франция</strong>, <strong>Швейцария</strong> және <strong>Италия</strong> бағыттары бойынша маман. Еуропаның ең сиқырлы бұрыштарында жеке саяхаттарды жасаймын.",
-                france: "Франция", switzerland: "Швейцария", italy: "Италия",
-                phone_label: "| Телефон", direct_label: "| Тікелей", email_label: "| E-mail", web_label: "| Сайт",
-                cta_button: "Сұраныс жіберу", form_title: "Сұраныс жіберу",
-                form_subtitle: "Төмендегі форманы толтырыңыз, мен жақын арада сізбен байланысып, тамаша саяхатыңызды талқылаймын.",
-                label_name: "Атыңыз", label_email: "Email", label_phone: "Телефон",
-                label_destination: "Бағыт", select_destination: "Бағытты таңдаңыз",
-                option_other: "Басқа / Бірнеше", label_message: "Сұранысыңыз",
-                submit_btn: "Сұраныс жіберу →", footer_text: "Еуропалық туроператор"
-            }
-        };
+    <label class="f">Зручний час для зв'язку</label>
+    <div class="opts inline">
+      <label class="opt"><input type="radio" name="Зручний час для зв'язку" value="до 12:00"><span class="box"></span>до 12:00</label>
+      <label class="opt"><input type="radio" name="Зручний час для зв'язку" value="після 12:00"><span class="box"></span>після 12:00</label>
+    </div>
+    <label class="f">Адреса</label><input type="text" name="Адреса">
+    <label class="f">E-mail</label><input type="email" name="E-mail">
+    <label class="f">Номер телефону (вкажіть найзручніший варіант) *</label>
+    <div class="row3">
+      <input type="tel" name="Моб. тел." placeholder="Мобільний" required>
+      <input type="tel" name="Дом. тел." placeholder="Домашній">
+      <input type="tel" name="Роб. тел." placeholder="Робочий">
+    </div>
+    <label class="f">Оптимальний спосіб контакту</label>
+    <div class="opts inline" id="contactWay"></div>
+  </section>
 
-        const langButtons = document.querySelectorAll('.lang-btn');
-        let currentLang = 'ru';
+  <div id="slot-1" style="display:contents"></div><div id="slot-2" style="display:contents"></div><div id="slot-3" style="display:contents"></div><div id="slot-4" style="display:contents"></div><div id="slot-5" style="display:contents"></div><div id="slot-6" style="display:contents"></div><div id="slot-7" style="display:contents"></div>
 
-        function setLanguage(lang) {
-            currentLang = lang;
-            const t = translations[lang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (t[key]) el.innerHTML = t[key];
-            });
-            const destSelect = document.querySelector('select[name="destination"]');
-            if (destSelect) {
-                destSelect.options[0].text = t.select_destination || 'Select destination';
-                destSelect.options[4].text = t.option_other || 'Other / Multiple';
-            }
-            langButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
-            document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
-        }
+  <!-- 8 -->
+  <section class="card">
+    <h2><span class="num">8</span>Косметичні засоби, без яких Ви не можете обійтися?</h2>
+    <textarea name="8. Незамінні засоби" rows="5"></textarea>
+  </section>
 
-        langButtons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+  <!-- 9 -->
+  <section class="card wide">
+    <h2><span class="num">9</span>Я б хотіла отримати рекомендації по створенню образу</h2>
+    <div class="row">
+      <div><label class="f">Колір волосся</label><input type="text" name="Колір волосся"></div>
+      <div><label class="f">Колір очей</label><input type="text" name="Колір очей"></div>
+    </div>
+    <div class="group-title">Форма обличчя</div>
+    <div class="opts inline" id="faceShape"></div>
+    <div class="group-title">Форма очей</div>
+    <div class="opts inline" id="eyeShape"></div>
+    <div class="group-title">Форма губ</div>
+    <div class="opts inline" id="lipShape"></div>
+  </section>
 
-        function handleSubmit(e) {
-            const form = e.target;
-            const formData = new FormData(form);
-            const name = formData.get('name');
-            const email = formData.get('email');
-            const phone = formData.get('phone');
-            const destination = formData.get('destination');
-            const message = formData.get('message');
-            const subject = encodeURIComponent('Travel Request from ' + name);
-            const body = encodeURIComponent(
-                'Name: ' + name + '\n' +
-                'Email: ' + email + '\n' +
-                'Phone: ' + phone + '\n' +
-                'Destination: ' + destination + '\n\n' +
-                'Message:\n' + message
-            );
-            window.location.href = 'mailto:irina.deineka@via.travel?subject=' + subject + '&body=' + body;
-            return false;
-        }
+  <div id="slot-10" style="display:contents"></div><div id="slot-11" style="display:contents"></div>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-        setTimeout(() => document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible')), 200);
-    </script>
+  <!-- 12-15 -->
+  <section class="card wide">
+    <h2><span class="num">12</span>Засобами яких брендів Ви користуєтеся зараз?</h2>
+    <textarea name="12. Поточні бренди" rows="2"></textarea>
+    <div class="group-title" style="margin-top:22px">13. З тих засобів, які Ви сьогодні спробували, які Вам сподобалися найбільше?</div>
+    <textarea name="13. Що сподобалось" rows="2"></textarea>
+    <div class="group-title" style="margin-top:22px">14. Які засоби Ви б хотіли придбати?</div>
+    <textarea name="14. Бажані покупки" rows="2"></textarea>
+  </section>
+
+  <section class="card wide">
+    <h2><span class="num">15</span>Подаруйте своїм подругам і рідним задоволення взяти участь у безкоштовному класі по догляду за шкірою</h2>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:0">Будь ласка, повідомте мені їх імена, і я обов'язково зв'яжуся з ними:</p>
+    <div class="friends">
+      <div class="friend"><input type="text" name="Подруга 1 ПІБ" placeholder="П.І.Б."><input type="tel" name="Подруга 1 тел." placeholder="Тел."></div>
+      <div class="friend"><input type="text" name="Подруга 2 ПІБ" placeholder="П.І.Б."><input type="tel" name="Подруга 2 тел." placeholder="Тел."></div>
+      <div class="friend"><input type="text" name="Подруга 3 ПІБ" placeholder="П.І.Б."><input type="tel" name="Подруга 3 тел." placeholder="Тел."></div>
+    </div>
+  </section>
+
+  <div class="submit-wrap">
+    <button type="submit" class="send" id="sendBtn">Відправити анкету 💌</button>
+    <div class="err" id="err"></div>
+    <div class="note">Натискаючи «Відправити», Ви погоджуєтесь на обробку наданих даних для підбору догляду.</div>
+  </div>
+</form>
+</main>
+
+<footer>З любов'ю до Вашої краси ✿</footer>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <div class="heart">💖</div>
+    <h3>Дякуємо!</h3>
+    <p>Ваша анкета успішно відправлена. Ми зв'яжемося з Вами найближчим часом.</p>
+    <button onclick="document.getElementById('modal').classList.remove('open')">Закрити</button>
+  </div>
+</div>
+
+<script>
+/* ===== НАЛАШТУВАННЯ ===== */
+const CONFIG = {
+  email: 'imanyk@ukr.net',
+  brandName: 'Beauty Studio'   // ← підставте своє ім'я / назву студії
+};
+document.getElementById('brandName').textContent = CONFIG.brandName;
+
+/* ===== ДАНІ ОПИТУВАЛЬНИКА ===== */
+const QUESTIONS = [
+  {n:1, type:'radio', title:'Яка у Вас шкіра?', opts:[
+    'Суха шкіра. І на щоках, і на лобі – всюди. Часто буває відчуття стягнутості шкіри.',
+    'Нормальна шкіра. Правда, в області чола, носа і підборіддя моя шкіра іноді стає жирною.',
+    'Жирна шкіра. Регулярно користуюся пудрою, щоб приховати жирний блиск.',
+    'Нормальна шкіра – не суха і не жирна.']},
+  {n:2, type:'checkbox', title:'Що б Ви хотіли змінити у стані Вашої шкіри?', opts:[
+    'Зменшити кількість глибоких зморшок на шкірі.','Зменшити кількість дрібних зморшок.',
+    'Отримати рекомендації, як правильно доглядати за молодою шкірою.',
+    'Прибрати жирний блиск та запобігти появі прищів.','Прибрати припухлості та темні кола під очима.',
+    'Отримати рекомендації по догляду за чутливою шкірою.','Приховати пігментні плями та вирівняти тон шкіри.',
+    'Навчитися основам догляду за шкірою: очищення, тонізування, зволоження.']},
+  {n:3, type:'checkbox', title:'Я зацікавлена в засобах, які:', opts:[
+    'Розгладжують глибокі зморшки.','Захищають від впливу сонячних променів.','Покращують структуру шкіри, роблячи пори менш помітними.',
+    'Відлущують і оновлюють шкіру.','Підвищують пружність шкіри.','Забезпечують додаткове зволоження шкіри обличчя.',
+    'Зволожують та розгладжують зморшки навколо очей.','Знімають набряклість навколо очей.','Дозволяють м\'яко видалити макіяж з очей.',
+    'Запобігають розтіканню помади та блиску.','Пом\'якшують сухі потріскані губи.','Вирівнюють тон шкіри та маскують пігментні плями.',
+    'Сприяють усуненню вугрів та прищиків, запобігають їх появі.']},
+  {n:4, type:'checkbox', title:'Відзначте засоби, які Ви використовуєте для догляду за шкірою на сьогоднішній день:', opts:[
+    'Очищуючий засіб','Засіб, компенсаційна колір шкіри','Крем для очей','Маска','Засіб з SPF-фактором',
+    'Основа під макіяж','Тонік','Зволожуючий засіб'], other:true},
+  {n:5, type:'checkbox', title:'Найважливіше властивість основи під макіяж для Вас – це:', opts:[
+    'Інгредієнти, які запобігають появі зморшок','Контроль жирності шкіри протягом дня','Зволоження','Консистенція, текстура','Зміст мінералів']},
+  {n:6, type:'radio', title:'Якій основі під макіяж Ви віддаєте перевагу?', opts:[
+    'Легку/прозору основу, яка не відчувається на шкірі та не скочується.',
+    'Основа повинна матити щільну текстуру, щоб приховати всі недоліки на шкірі.']},
+  {n:7, type:'checkbox', title:'Які відтінки декоративної косметики Вам подобаються?', opts:[
+    'Природні відтінки, які гармонюють з кольором шкіри.','Приглушені відтінки, які підкреслюють риси обличчя.','Яскраві відтінки, які контрастують з відтінком шкіри.']},
+  {n:10, type:'radio', title:'Ідеальний аромат для мене:', opts:[
+    'Свіжий квітково-фруктовий аромат.','Легкий, освіжаючий аромат з переважанням квіткових нот.',
+    'Аромат, в основі якого стійкі деревні та ванільні ноти.','Складний аромат з різноманітними інгредієнтами.']},
+  {n:11, type:'checkbox', title:'Я хотіла б отримати додаткову інформацію з таких питань:', opts:[
+    'Підвищення пружності, еластичності та поліпшення структури шкіри.','Техніка нанесення макіяжу очей, щік, губ.',
+    'Ідеї для створення модних образів.','Парфуми та догляд за тілом.','Подарунки до свят.','Ідеї для створення весільного образу.',
+    'Можливість ведення бізнесу з компанією.','Підбір відтінків декоративної косметики.']}
+];
+
+/* ===== РЕНДЕР ===== */
+const esc = s => s.replace(/"/g,'&quot;');
+function optHTML(type,name,val,sub){
+  return `<label class="opt"><input type="${type}" name="${esc(name)}" value="${esc(val)}"><span class="box"></span><span>${val}</span></label>`;
+}
+QUESTIONS.forEach(q=>{
+  const name = `${q.n}. ${q.title}`;
+  const sec = document.createElement('section');
+  sec.className = 'card';
+  let body = `<div class="opts">` + q.opts.map(o=>optHTML(q.type,name,o)).join('') + `</div>`;
+  if(q.other) body += `<label class="f">Інші засоби</label><input type="text" name="4. Інші засоби">`;
+  sec.innerHTML = `<h2><span class="num">${q.n}</span>${q.title}</h2>${body}`;
+  document.getElementById('slot-'+q.n).appendChild(sec);
+});
+// Контакти / форми
+document.getElementById('contactWay').innerHTML =
+  ['SMS','Телефон','E-mail','Viber/WhatsApp'].map(v=>optHTML('checkbox','Оптимальний спосіб контакту',v)).join('');
+document.getElementById('faceShape').innerHTML = ['Середнє','Широке','Вузьке'].map(v=>optHTML('radio','Форма обличчя',v)).join('');
+document.getElementById('lipShape').innerHTML  = ['Середні','Повні','Тонкі'].map(v=>optHTML('radio','Форма губ',v)).join('');
+document.getElementById('eyeShape').innerHTML  = [
+  'Середні (мигдалеподібні)','Прикриті (надбрівні дуги приховують повіку)','Глибокопосаджені (очі глибоко розташовані)',
+  'Широкопосаджені (очі широко розташовані)','Близькопосаджені (очі близько розташовані)','Східні (очі з плоскими повіками)',
+  'Опуклі (очі з яскраво вираженими повіками)'].map(v=>optHTML('radio','Форма очей',v)).join('');
+
+// Поточна дата
+document.getElementById('today').value = new Date().toISOString().slice(0,10);
+
+/* ===== Анімації ===== */
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.08});
+function observeCards(){document.querySelectorAll('.card').forEach(c=>io.observe(c))}
+setTimeout(observeCards,50);
+
+// Пелюстки
+const pet = document.getElementById('petals');
+for(let i=0;i<22;i++){
+  const p=document.createElement('div');p.className='petal';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(9+Math.random()*10)+'s';
+  p.style.animationDelay=(-Math.random()*15)+'s';
+  const s=8+Math.random()*14;p.style.width=p.style.height=s+'px';
+  pet.appendChild(p);
+}
+
+// Прогрес
+const form = document.getElementById('form');
+function updateProgress(){
+  const names = new Set([...form.elements].filter(e=>e.name&&!e.name.startsWith('_')).map(e=>e.name));
+  let filled=0;
+  names.forEach(n=>{
+    const els=[...form.elements].filter(e=>e.name===n);
+    if(els.some(e=>(e.type==='checkbox'||e.type==='radio')?e.checked:e.value.trim()&&e.id!=='today')) filled++;
+  });
+  document.getElementById('progress').style.width=Math.min(100,filled/names.size*100*1.6)+'%';
+}
+form.addEventListener('input',updateProgress);
+form.addEventListener('change',updateProgress);
+
+/* ===== ВІДПРАВКА ===== */
+form.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const err=document.getElementById('err'); err.textContent='';
+  const pib=form.elements['ПІБ'].value.trim();
+  const tel=form.elements['Моб. тел.'].value.trim();
+  if(!pib||!tel){err.textContent='Будь ласка, вкажіть П.І.Б. та мобільний телефон 💕';
+    (pib?form.elements['Моб. тел.']:form.elements['ПІБ']).focus();return;}
+  const em=form.elements['E-mail'].value.trim();
+  if(em && !/^\S+@\S+\.\S+$/.test(em)){err.textContent='Перевірте, будь ласка, адресу E-mail';return;}
+
+  const data={};
+  [...form.elements].forEach(el=>{
+    if(!el.name||el.name==='_honey') return;
+    if(el.type==='checkbox'){ if(el.checked) data[el.name]=(data[el.name]?data[el.name]+'; ':'')+el.value; }
+    else if(el.type==='radio'){ if(el.checked) data[el.name]=el.value; }
+    else if(el.value.trim()) data[el.name]=el.value.trim();
+  });
+  data._subject='Нова анкета: Профіль по догляду за шкірою — '+pib;
+  data._template='table';
+  data._captcha='false';
+  if(form.elements['_honey'].value) return; // бот
+
+  const btn=document.getElementById('sendBtn');
+  btn.disabled=true; btn.textContent='Відправляємо…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.email,{
+      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json();
+    if(r.ok && (j.success===true||j.success==='true')){
+      document.getElementById('modal').classList.add('open');
+      form.reset(); document.getElementById('today').value=new Date().toISOString().slice(0,10); updateProgress();
+      confetti();
+    } else throw new Error(j.message||'error');
+  }catch(ex){
+    err.textContent='Не вдалося відправити. Перевірте інтернет і спробуйте ще раз.';
+  }finally{btn.disabled=false;btn.textContent='Відправити анкету 💌';}
+});
+
+function confetti(){
+  for(let i=0;i<40;i++){
+    const p=document.createElement('div');p.className='petal';p.style.cssText=
+      `left:${Math.random()*100}vw;top:-20px;z-index:200;position:fixed;opacity:1;animation-duration:${2+Math.random()*3}s;animation-delay:0s`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),5500);
+  }
+}
+</script>
 </body>
 </html>
